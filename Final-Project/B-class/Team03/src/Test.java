@@ -1,9 +1,11 @@
 public class Test implements LogPrintable{
-    public void printLog(){
+    @Override
+    public void printLog(String str){
         System.out.println("******LOG******");
     }
-    public void printErrorLog(){
+    @Override
+    public void printErrorLog(String str){
         System.out.println("******ERROR LOG******");
     }
-    
+
 }
