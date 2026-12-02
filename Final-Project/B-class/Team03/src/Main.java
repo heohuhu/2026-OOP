@@ -5,7 +5,5 @@ public class Main {
         System.out.println("Hello and welcome!");
         TestClass test = new TestClass();
 
-        test.printLog();
-
     }
 }

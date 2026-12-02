@@ -1,4 +1,6 @@
-public class TestClass implements LogPrintable{
+import Controllers.LogPrintable;
+
+public class TestClass implements LogPrintable {
     @Override
     public void printLog(String s) {
         System.out.println("HI");
