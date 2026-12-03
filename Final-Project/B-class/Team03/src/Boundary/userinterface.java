@@ -1,8 +1,16 @@
+package Boundary;
+
 import java.util.Scanner;
+import java.util.List;
 
 public class userinterface {
 
     private final Scanner sc = new Scanner(System.in);
+    private final UiController controller;
+
+    public userinterface(UiController controller) {
+        this.controller = controller;
+    }
 
     public void showMenu() {
         while (true) {
