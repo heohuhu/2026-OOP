@@ -1,6 +1,6 @@
 package Controllers.AccountManager;
 
-public interface AccountManageable {
+public interface AccountLoginable {
     //로그인을 시도합니다. 실패하면 false를 반환토록 합니다.
     public boolean logIn(String id, String password);
 
