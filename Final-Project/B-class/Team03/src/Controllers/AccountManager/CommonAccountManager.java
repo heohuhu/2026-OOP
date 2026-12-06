@@ -5,6 +5,6 @@ package Controllers.AccountManager;
 
 import Controllers.LogPrintable;
 
-public abstract class CommonAccountManager implements LogPrintable, AccountLoginable {
+public abstract class CommonAccountManager<AccountType> implements LogPrintable, AccountLoginable<AccountType> {
     protected abstract int getID();
 }

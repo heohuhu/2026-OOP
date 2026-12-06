@@ -5,23 +5,17 @@ import java.util.List;
 public class MainVideoManager<VideoType> extends CommonVideoManager<VideoType>{
 
     @Override
-    void play(Object video) {
+    public void play(VideoType video) {
 
     }
 
     @Override
-    List<VideoType> searchByName(String str) {
+    public List<VideoType> searchByName(String str) {
         return List.of();
     }
 
     @Override
-    List<VideoType> searchByTag(List<String> tags) {
+    public List<VideoType> searchByTag(List<String> tags) {
         return List.of();
-    }
-
-    public MainVideoManager(){
-        printInformation("VideoManager 생성");
-        printLog("Hello World!");
-        printErrorLog("No Connection");
     }
 }

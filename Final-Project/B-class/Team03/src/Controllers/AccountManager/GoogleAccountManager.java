@@ -1,6 +1,6 @@
 package Controllers.AccountManager;
 
-public class GoogleAccountManager extends CommonAccountManager{
+public class GoogleAccountManager<AccountType> extends CommonAccountManager<AccountType>{
 
     @Override
     protected int getID() {
@@ -8,8 +8,8 @@ public class GoogleAccountManager extends CommonAccountManager{
     }
 
     @Override
-    public boolean logIn(String id, String password) {
-        return false;
+    public AccountType logIn(String id, String password) {
+        return null;
     }
 
     @Override

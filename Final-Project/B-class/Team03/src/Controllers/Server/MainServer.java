@@ -1,7 +1,7 @@
 package Controllers.Server;
 
-import Controllers.DataManager.DataManager;
 import Controllers.LogPrintable;
+import Controllers.Platform.MainPlatform;
 
 public class MainServer extends CommonServer implements LogPrintable {
     public MainServer(){
@@ -11,11 +11,7 @@ public class MainServer extends CommonServer implements LogPrintable {
 
     @Override
     public boolean connect() {
-        return false;
-    }
-
-    @Override
-    public String getConnectStatus() {
-        return "";
+        platform = new MainPlatform<Object, Object>();
+        return true;
     }
 }

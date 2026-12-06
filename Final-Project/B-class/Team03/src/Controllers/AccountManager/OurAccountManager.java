@@ -1,13 +1,11 @@
 package Controllers.AccountManager;
 
-import Controllers.LogPrintable;
-
-public class OurAccountManager<AccountClass> extends CommonAccountManager {
-    private AccountClass account; //보안성이 높은 정보입니다.
+public class OurAccountManager<AccountType> extends CommonAccountManager<AccountType> {
+    private AccountType account; //보안성이 높은 정보입니다.
 
     @Override
-    public boolean logIn(String id, String password) {
-        return false;
+    public AccountType logIn(String id, String password) {
+        return null;
     }
 
     @Override
@@ -17,7 +15,7 @@ public class OurAccountManager<AccountClass> extends CommonAccountManager {
 
     @Override
     public boolean isLogIn() {
-        return false;
+        return account != null;
     }
 
     @Override

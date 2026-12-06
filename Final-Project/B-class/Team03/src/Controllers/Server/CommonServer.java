@@ -1,9 +1,13 @@
 package Controllers.Server;
 
 import Controllers.LogPrintable;
+import Controllers.Platform.CommonPlatform;
 
 // 서버(Controller)들의 기본 기능을 정의합니다. 때문에 abstract class를 사용합니다.
 public abstract class CommonServer implements LogPrintable {
+    protected CommonPlatform platform; // Entity 클래스 확인하고 자료형 변경할 것
+
+    //해당 함수를 오버라이딩해서 어떤 platform에 접근할 지 설정할 수 있습니다.
     public abstract boolean connect();
 
     // 서버 응답 여부를 출력하는 함수입니다.
@@ -12,5 +16,14 @@ public abstract class CommonServer implements LogPrintable {
         printLog("pong");
     }
 
-    public abstract String getConnectStatus();
+    public String getConnectStatus() {
+        if(platform == null)
+            return "연결되지 않음";
+
+        return "연결 완료";
+    }
+
+    public CommonPlatform getConnectedPlatform(){
+        return platform;
+    }
 }
