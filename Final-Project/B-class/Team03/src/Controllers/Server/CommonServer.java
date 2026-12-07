@@ -16,14 +16,14 @@ public abstract class CommonServer implements LogPrintable {
         printLog("pong");
     }
 
-    public String getConnectStatus() {
-        if(platform == null)
-            return "연결되지 않음";
-
-        return "연결 완료";
+    public boolean getConnectStatus() {
+        return platform != null;
     }
 
     public CommonPlatform getConnectedPlatform(){
+        if(!getConnectStatus())
+            return null;
+
         return platform;
     }
 }

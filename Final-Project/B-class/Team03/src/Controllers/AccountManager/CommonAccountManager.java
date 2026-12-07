@@ -6,5 +6,7 @@ package Controllers.AccountManager;
 import Controllers.LogPrintable;
 
 public abstract class CommonAccountManager<AccountType> implements LogPrintable, AccountLoginable<AccountType> {
+    protected AccountType account; //보안성이 높은 정보입니다.
+
     protected abstract int getID();
 }
