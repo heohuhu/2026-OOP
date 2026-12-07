@@ -9,9 +9,5 @@ public abstract class CommonVideoManager<VideoType> implements LogPrintable, Vid
     @Override
     public abstract void play(VideoType video);
 
-    @Override
-    public abstract List<VideoType> searchByName(String str);
 
-    @Override
-    public abstract List<VideoType> searchByTag(List<String> tags);
 }

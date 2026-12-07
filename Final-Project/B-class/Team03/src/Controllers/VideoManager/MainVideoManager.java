@@ -18,4 +18,9 @@ public class MainVideoManager<VideoType> extends CommonVideoManager<VideoType>{
     public List<VideoType> searchByTag(List<String> tags) {
         return List.of();
     }
+
+    @Override
+    public boolean upload(VideoType video) {
+        return true;
+    }
 }
