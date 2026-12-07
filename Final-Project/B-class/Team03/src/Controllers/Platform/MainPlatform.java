@@ -12,4 +12,9 @@ public class MainPlatform<AccountType, VideoType>
         extends CommonPlatform<AccountType, VideoType>
 {
 
+
+    @Override
+    public boolean upload(VideoType video) {
+        return false;
+    }
 }
