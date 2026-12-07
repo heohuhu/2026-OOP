@@ -1,3 +1,5 @@
+package Entity;
+
 import java.time.LocalDateTime;
 
 public class Log {
@@ -7,7 +9,7 @@ public class Log {
     private String actionType;
     private String content;
     private LocalDateTime timestamp;
-    
+
     // 생성자
     public Log(String userId, String actionType, String content) {
         this.userId = userId;
