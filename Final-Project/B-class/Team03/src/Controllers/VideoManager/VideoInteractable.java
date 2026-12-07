@@ -1,10 +1,12 @@
 package Controllers.VideoManager;
 
+import Entity.Video;
+
 import java.util.List;
 
-public interface VideoInteractable<VideoType> {
+public interface VideoInteractable<VideoType extends Video> {
     public void play(VideoType video);
-    public List<VideoType> searchByName(String str);
-    public List<VideoType> searchByTag(List<String> tags);
+    public List<VideoType> search(String str);
+    public List<VideoType> search(List<String> tags);
     public boolean upload(VideoType video);
 }

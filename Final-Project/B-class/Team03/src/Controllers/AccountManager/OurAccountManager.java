@@ -1,11 +1,13 @@
 package Controllers.AccountManager;
 
-public class OurAccountManager<AccountType> extends CommonAccountManager<AccountType> {
+import Entity.Account;
+
+public class OurAccountManager<AccountType extends Account> extends CommonAccountManager<AccountType> implements AccountInteractable {
 
 
     @Override
-    public AccountType logIn(String id, String password) {
-        return null;
+    public boolean logIn(String id, String password) {
+        return false;
     }
 
     @Override
@@ -19,7 +21,22 @@ public class OurAccountManager<AccountType> extends CommonAccountManager<Account
     }
 
     @Override
-    public int getID(){
-        return 1;
+    protected boolean isPlatformAccount() {
+        return true;
+    }
+
+    @Override
+    public boolean deleteAccount() {
+        return false;
+    }
+
+    @Override
+    public void changePassword(String password) {
+
+    }
+
+    @Override
+    public void changeID(String ID) {
+
     }
 }

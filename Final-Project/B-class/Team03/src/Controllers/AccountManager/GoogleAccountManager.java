@@ -1,15 +1,17 @@
 package Controllers.AccountManager;
 
-public class GoogleAccountManager<AccountType> extends CommonAccountManager<AccountType>{
+import Entity.Account;
+
+public class GoogleAccountManager<AccountType extends Account> extends CommonAccountManager<AccountType>{
 
     @Override
-    protected int getID() {
-        return 0;
+    protected boolean isPlatformAccount() {
+        return false;
     }
 
     @Override
-    public AccountType logIn(String id, String password) {
-        return null;
+    public boolean logIn(String id, String password) {
+        return false;
     }
 
     @Override
@@ -21,4 +23,6 @@ public class GoogleAccountManager<AccountType> extends CommonAccountManager<Acco
     public boolean isLogIn() {
         return false;
     }
+
+
 }

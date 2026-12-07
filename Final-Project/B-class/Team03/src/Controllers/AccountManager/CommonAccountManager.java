@@ -4,9 +4,15 @@
 package Controllers.AccountManager;
 
 import Controllers.LogPrintable;
+import Entity.Account;
 
-public abstract class CommonAccountManager<AccountType> implements LogPrintable, AccountLoginable<AccountType> {
-    protected AccountType account; //보안성이 높은 정보입니다.
+public abstract class CommonAccountManager<AccountType extends Account> implements LogPrintable, AccountLoginable {
+    protected AccountType account; //보안성이 높은 정보입니다. 현재 로그인한 계정입니다.
 
-    protected abstract int getID();
+    protected String getID(){
+        return account.getUserId();
+    };
+
+    //현재 로그인한 계정이 내부 플랫폼의 계정인지 여부를 반환합니다.
+    protected abstract boolean isPlatformAccount();
 }

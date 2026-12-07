@@ -1,11 +1,12 @@
 package Controllers.VideoManager;
 
 import Controllers.LogPrintable;
+import Entity.Video;
 
 import java.util.List;
 
 //영상 관련 동작을 제어하는 클래스입니다.
-public abstract class CommonVideoManager<VideoType> implements LogPrintable, VideoInteractable<VideoType> {
+public abstract class CommonVideoManager<VideoType extends Video> implements LogPrintable, VideoInteractable<VideoType> {
     @Override
     public abstract void play(VideoType video);
 

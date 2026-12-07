@@ -1,8 +1,8 @@
 package Controllers.AccountManager;
 
-public interface AccountLoginable<AccountType> {
-    //로그인을 시도합니다. 실패하면 null을 반환토록 합니다.
-    public AccountType logIn(String id, String password);
+public interface AccountLoginable {
+    //로그인을 시도합니다. 실패하면 false를 반환토록 합니다.
+    public boolean logIn(String id, String password);
 
     //로그아웃을 시도합니다. 실패하면 false를 반환토록 합니다.
     public boolean logOut();
