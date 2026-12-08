@@ -1,6 +1,6 @@
 package Controllers.AccountManager;
 
-import Entity.Account;
+import Entities.Account.Account;
 
 public class GoogleAccountManager<AccountType extends Account> extends CommonAccountManager<AccountType>{
 

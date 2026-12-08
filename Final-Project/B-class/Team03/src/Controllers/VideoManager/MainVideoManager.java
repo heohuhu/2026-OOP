@@ -1,6 +1,6 @@
 package Controllers.VideoManager;
 
-import Entity.Video;
+import Entities.Video.Video;
 
 import java.util.List;
 
@@ -8,12 +8,12 @@ public class MainVideoManager<VideoType extends Video> extends CommonVideoManage
 
     @Override
     public void play(VideoType video) {
-
+        video.increaseViewCount();
     }
 
     @Override
     public List<VideoType> search(String str) {
-        return List.of();
+        return
     }
 
     @Override

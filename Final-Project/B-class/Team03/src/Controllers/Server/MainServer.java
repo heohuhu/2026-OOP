@@ -3,8 +3,8 @@ package Controllers.Server;
 import Controllers.LogPrintable;
 import Controllers.Platform.CommonPlatform;
 import Controllers.Platform.MainPlatform;
-import Entity.Account;
-import Entity.Video;
+import Entities.Account.Account;
+import Entities.Video.Video;
 
 public class MainServer extends CommonServer implements LogPrintable {
     private MainPlatform<Account, Video> platform;

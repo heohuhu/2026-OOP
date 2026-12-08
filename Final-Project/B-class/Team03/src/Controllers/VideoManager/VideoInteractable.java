@@ -1,6 +1,6 @@
 package Controllers.VideoManager;
 
-import Entity.Video;
+import Entities.Video.Video;
 
 import java.util.List;
 

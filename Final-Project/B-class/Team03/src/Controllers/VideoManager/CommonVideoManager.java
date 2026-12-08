@@ -1,7 +1,7 @@
 package Controllers.VideoManager;
 
 import Controllers.LogPrintable;
-import Entity.Video;
+import Entities.Video.Video;
 
 import java.util.List;
 
