@@ -13,11 +13,12 @@ public final class Account extends Menu {
     public void showMenu() {
         while (true) {
             System.out.println("\n===== ACCOUNT =====");
-            System.out.println("1. 로그인\n2. 계정 가입\n3. 계정 삭제\n0. 돌아가기");
+            System.out.println("1. 로그인\n2. 계정 가입\n3. 계정 삭제\n4. 로그아웃\n0. 돌아가기");
             switch (choice()) {
                 case "1": credentials(false); break;
                 case "2": credentials(true); break;
                 case "3": deleteAccount(); break;
+                case "4": showStatus("로그아웃", controller.logOut()); break;
                 case "0": return;
                 default: invalid();
             }
@@ -31,11 +32,12 @@ public final class Account extends Menu {
         }
         String id = read("아이디 (0: 취소): ").trim();
         if (id.equals("0")) return;
+        String nickname = signup ? read("닉네임: ").trim() : "";
         String password = read("비밀번호: ");
-        if (id.isEmpty() || password.isBlank()) {
-            System.out.println("아이디와 비밀번호를 입력해주세요."); return;
+        if (id.isEmpty() || password.isBlank() || (signup && nickname.isEmpty())) {
+            System.out.println("필수 정보를 모두 입력해주세요."); return;
         }
-        showStatus(action, signup ? controller.createAccount(id, password) : controller.login(id, password));
+        showStatus(action, signup ? controller.createAccount(id, nickname, password) : controller.login(id, password));
     }
     private void deleteAccount() {
         System.out.println("\n===== 계정 삭제 =====");
