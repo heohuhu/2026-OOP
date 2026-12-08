@@ -170,6 +170,14 @@ Boundary 패키지의 Main.java를 실행시킵니다.
 
 -----
 
-Entity - 
-Control - 4
-Boundary - 
+### Entity
+
+
+
+### Control
+
+활용 도구: ChatGPT(코드 작성), Gemini(코드 문서화), Claude(코드 작성, 개선 사항)
+활용 수준: 3
+주요 활용 사례 및 생성 코드 수정 내용: 각 자식 클래스의 구체적인 메소드 구현, DataManager 전반의 작성, 변경 사항에 대한 오류 검증
+
+### Boundary
