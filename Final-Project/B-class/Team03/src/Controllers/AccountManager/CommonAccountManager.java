@@ -41,7 +41,7 @@ public abstract class CommonAccountManager<AccountType extends Account>
     }
 
     // 현재 로그인한 계정이 플랫폼 자체 계정인지 확인
-    protected abstract boolean isPlatformAccount();
+    public abstract boolean isPlatformAccount();
 
     // 로그인 여부 확인
     @Override

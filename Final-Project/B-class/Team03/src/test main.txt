@@ -151,6 +151,17 @@ public class Main {
         check("중복 로그아웃 실패", !platform.logOut());
         check("로그아웃 후 구독 여부 false", !platform.isSubscription("C1"));
 
+        section("9. 계정 삭제");
+        check("viewer01 로그인 성공", platform.logIn("viewer01", "test1234!"));
+        check("계정 삭제", platform.deleteAccount());
+        check("삭제 후 viewer01 로그인 실패", !platform.logIn("viewer01", "test1234!"));
+
+        section("10. 계정 생성");
+        check("viewer01 계정 생성", platform.createAccount("viewer01", "Ocean11", "test1234!"));
+        check("viewer01 로그인 성공", platform.logIn("viewer01", "test1234!"));
+        check("로그아웃 후 isLogIn() == false", platform.isLogIn());
+        check("다시 viewer01 계정 생성", !platform.createAccount("viewer01", "Ocean11", "test1234!"));
+
         // 결과 요약
         System.out.println();
         System.out.println("===== 결과: " + passed + " 통과 / " + failed + " 실패 =====");

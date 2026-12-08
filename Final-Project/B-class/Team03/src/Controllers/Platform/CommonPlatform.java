@@ -1,6 +1,7 @@
 
 package Controllers.Platform;
 
+import Controllers.AccountManager.AccountInteractable;
 import Controllers.AccountManager.AccountLoginable;
 import Controllers.ChannelManager.ChannelInteractable;
 import Controllers.LogPrintable;
@@ -14,7 +15,7 @@ public abstract class CommonPlatform<
         AccountType extends Account,
         VideoType extends Video
         >
-        implements AccountLoginable,
+        implements AccountLoginable, AccountInteractable,
         VideoInteractable<VideoType>,
         ChannelInteractable, LogPrintable {
 
