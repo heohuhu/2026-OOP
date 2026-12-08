@@ -34,7 +34,7 @@ public class MainServer extends CommonServer {
         SubscriptionDataManager subscriptionDataManager =
                 new SubscriptionDataManager();
 
-        CommonAccountManager<OurAccount> accountManager =
+        OurAccountManager accountManager =
                 new OurAccountManager(accountDataManager);
 
         CommonVideoManager<Video> videoManager =
@@ -46,6 +46,14 @@ public class MainServer extends CommonServer {
                         subscriptionDataManager,
                         accountManager
                 );
+
+        // 서버 연결 직후 초기 데이터 자동 생성
+        new InitialDataLoader(
+                accountManager,
+                channelDataManager,
+                videoDataManager,
+                subscriptionDataManager
+        ).load();
 
         platform = new MainPlatform<>(
                 accountManager,
