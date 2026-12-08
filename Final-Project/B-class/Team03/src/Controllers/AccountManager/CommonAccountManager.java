@@ -1,24 +1,65 @@
-/*
-## 본 클래스는 플랫폼 내의 고유 계정을 대상으로함(ID, 비밀번호 변경 등 계정 관리 기능이 요구되는 대상)
-*/
+
 package Controllers.AccountManager;
 
 import Controllers.LogPrintable;
+import Controllers.DataManager.AccountDataManager;
 
-public abstract class CommonAccountManager implements LogPrintable, AccountManageable {
-    protected abstract boolean isOtherLetter(String string);
+import Entities.Account.Account;
 
-    //매개변수로 전달받은 데이터가 사용 가능한 ID인지 반환합니다.
-    public abstract boolean isValidID(String ID);
+public abstract class CommonAccountManager<AccountType extends Account>
+        implements LogPrintable, AccountLoginable {
 
-    //매개변수로 전달받은 데이터가 사용 가능한 password인지 반환합니다.
-    public abstract boolean isValidPassword(String password);
+    // 현재 로그인한 계정
+    protected AccountType account;
 
-    //현재 로그인된 계정에서 탈퇴합니다. 관련 동작을 처리합니다. 실패하면 false를 반환합니다.
-    public abstract boolean deleteAccount();
+    // 플랫폼에 등록된 계정 데이터 관리 객체
+    protected final AccountDataManager<AccountType> accountDataManager;
 
-    //현재 로그인된 계정의 비밀번호를 변경합니다. 실패하면 false를 반환합니다.
-    public abstract boolean changePassword(String newPassword);
+    public CommonAccountManager(
+            AccountDataManager<AccountType> accountDataManager) {
 
-    public abstract int getID();
+        this.accountDataManager = accountDataManager;
+        this.account = null;
+    }
+
+    // 현재 로그인한 계정 반환
+    public AccountType getCurrentAccount() {
+        return account;
+    }
+
+    // ID를 이용한 계정 조회
+    public AccountType getAccount(String id) {
+        return accountDataManager.getAccount(id);
+    }
+
+    // 현재 로그인한 계정의 ID 반환
+    protected String getID() {
+        if (account == null)
+            return null;
+
+        return account.getId();
+    }
+
+    // 현재 로그인한 계정이 플랫폼 자체 계정인지 확인
+    protected abstract boolean isPlatformAccount();
+
+    // 로그인 여부 확인
+    @Override
+    public boolean isLogIn() {
+        return account != null;
+    }
+
+    // 로그아웃
+    @Override
+    public boolean logOut() {
+
+        if (!isLogIn())
+            return false;
+
+        account = null;
+
+        printLog("Logout successful.");
+
+        return true;
+    }
 }

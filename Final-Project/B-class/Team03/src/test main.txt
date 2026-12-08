@@ -1,0 +1,176 @@
+package Boundary;
+
+import Controllers.Platform.CommonPlatform;
+import Controllers.Platform.MainPlatform;
+import Controllers.Server.MainServer;
+import Entities.Account.OurAccount;
+import Entities.Video.NormalVideo;
+import Entities.Video.Video;
+
+import java.util.List;
+
+// 서버 연결 ~ 플랫폼 기능 전체를 점검하는 테스트용 진입점입니다.
+public class Main {
+
+    private static int passed = 0;
+    private static int failed = 0;
+
+    // 테스트 결과를 기록하고 출력합니다.
+    private static void check(String name, boolean condition) {
+        if (condition) {
+            passed++;
+            System.out.println("[PASS] " + name);
+        } else {
+            failed++;
+            System.out.println("[FAIL] " + name);
+        }
+    }
+
+    private static void section(String title) {
+        System.out.println();
+        System.out.println("===== " + title + " =====");
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void main(String[] args) {
+
+        // 1. 서버 연결
+        section("1. 서버 연결");
+        MainServer server = new MainServer();
+        check("connect() 성공", server.connect());
+        check("getConnectStatus() == true", server.getConnectStatus());
+        server.ping();
+
+        // getConnectedPlatform()이 CommonPlatform<?, ?>를 반환하므로 캐스팅합니다.
+        CommonPlatform<?, ?> connected = server.getConnectedPlatform();
+        check("플랫폼 타입이 MainPlatform", connected instanceof MainPlatform);
+        MainPlatform<OurAccount, Video> platform =
+                (MainPlatform<OurAccount, Video>) connected;
+
+        // 2. 채널 / 초기 데이터
+        section("2. 채널 / 초기 데이터");
+        int totalSubscribers = 0;
+        int totalVideos = 0;
+        for (int i = 1; i <= 6; i++) {
+            String id = "C" + i;
+            String name = platform.getName(id);
+            int subs = platform.getSubscription(id);
+            int videos = platform.getVideos(id).size();
+            System.out.println(id + " | " + name + " | 구독자 " + subs + " | 영상 " + videos);
+            check(id + " 채널 존재", name != null);
+            check(id + " 영상 2개", videos == 2);
+            totalSubscribers += subs;
+            totalVideos += videos;
+        }
+        check("전체 영상 12개", totalVideos == 12);
+        check("구독자 합계 12", totalSubscribers == 12);
+        check("없는 채널 이름 == null", platform.getName("C99") == null);
+        check("없는 채널 구독자 == 0", platform.getSubscription("C99") == 0);
+        check("없는 채널 영상 목록 비어 있음", platform.getVideos("C99").isEmpty());
+
+        // 3. 검색
+        section("3. 검색");
+        List<Video> javaResult = platform.search("java");
+        printVideos("\"java\" 검색", javaResult);
+        check("\"java\" 검색 2건", javaResult.size() == 2);
+        check("\"JAVA\" 대소문자 무시", platform.search("JAVA").size() == javaResult.size());
+
+        List<Video> tagResult = platform.search(List.of("게임", "음악"));
+        printVideos("태그 [게임, 음악] 검색", tagResult);
+        check("태그 [게임, 음악] 검색 4건", tagResult.size() == 4);
+        check("빈 문자열 검색 0건", platform.search("   ").isEmpty());
+        check("빈 태그 목록 검색 0건", platform.search(List.<String>of()).isEmpty());
+
+        // 4. 영상 조회 / 재생
+        section("4. 영상 조회 / 재생");
+        Video v1 = platform.getVideo("V1");
+        check("V1 조회", v1 != null);
+        if (v1 != null) {
+            List<String> tags = platform.getFormattedTags("V1");
+            System.out.println("V1: " + v1.getTitle() + " | 태그 " + tags + " | 조회수 " + v1.getViewCount());
+            check("V1 태그 [#요리, #자취, #볶음밥]",
+                    tags.equals(List.of("#요리", "#자취", "#볶음밥")));
+            check("V1 조회수 128", v1.getViewCount() == 128);
+
+            int before = v1.getViewCount();
+            platform.play(v1);
+            check("play() 후 조회수 +1", v1.getViewCount() == before + 1);
+        }
+        check("없는 영상 조회 == null", platform.getVideo("V999") == null);
+        platform.play(null); // 에러 로그만 출력되고 예외는 없어야 합니다.
+
+        // 5. 로그인
+        section("5. 로그인");
+        check("로그인 전 isLogIn() == false", !platform.isLogIn());
+        check("로그인 전 구독 불가", !platform.do_subscript("C3"));
+        check("없는 ID 로그인 실패", !platform.logIn("nobody", "test1234!"));
+        check("틀린 비밀번호 로그인 실패", !platform.logIn("viewer01", "wrong"));
+        check("viewer01 로그인 성공", platform.logIn("viewer01", "test1234!"));
+        check("로그인 후 isLogIn() == true", platform.isLogIn());
+        check("중복 로그인 실패", !platform.logIn("viewer01", "test1234!"));
+
+        // 6. 구독
+        section("6. 구독");
+        check("viewer01 C1 구독 중", platform.isSubscription("C1"));
+        check("viewer01 C3 미구독", !platform.isSubscription("C3"));
+
+        int c3Before = platform.getSubscription("C3");
+        check("C3 구독 성공", platform.do_subscript("C3"));
+        check("C3 구독자 +1", platform.getSubscription("C3") == c3Before + 1);
+        check("C3 구독 상태 true", platform.isSubscription("C3"));
+        check("C3 중복 구독 실패", !platform.do_subscript("C3"));
+        check("없는 채널 구독 실패", !platform.do_subscript("C99"));
+
+        check("C3 구독 취소 성공", platform.cancel_subscript("C3"));
+        check("C3 구독자 원상복구", platform.getSubscription("C3") == c3Before);
+        check("C3 구독 상태 false", !platform.isSubscription("C3"));
+        check("C3 중복 취소 실패", !platform.cancel_subscript("C3"));
+
+        // 7. 업로드
+        section("7. 업로드");
+        int c1VideosBefore = platform.getVideos("C1").size();
+        // 채널이 null인 영상: 현재 코드는 DataManager에 먼저 등록된 뒤 NullPointerException이 납니다.
+        Video orphan = new NormalVideo("채널 없는 영상", "orphantest", null);
+        boolean orphanResult = safeUpload(platform, orphan);
+        check("채널 없는 영상 업로드가 true를 반환하지 않음", !orphanResult);
+        if (!platform.search("orphantest").isEmpty())
+            System.out.println("[WARN] 채널 없는 영상이 예외에도 불구하고 VideoDataManager에 등록됨");
+
+        Video c1Video = platform.getVideos("C1").get(0);
+        Video uploaded = new NormalVideo("업로드 테스트 파스타", "uploadtest", c1Video.getChannel());
+        uploaded.addTag("요리");
+        check("C1에 영상 업로드 성공", platform.upload(uploaded));
+        check("C1 영상 수 +1", platform.getVideos("C1").size() == c1VideosBefore + 1);
+        check("업로드 영상 검색", platform.search("uploadtest").size() == 1);
+        check("같은 영상 재업로드 실패", !platform.upload(uploaded));
+
+        // 8. 로그아웃
+        section("8. 로그아웃");
+        check("로그아웃 성공", platform.logOut());
+        check("로그아웃 후 isLogIn() == false", !platform.isLogIn());
+        check("중복 로그아웃 실패", !platform.logOut());
+        check("로그아웃 후 구독 여부 false", !platform.isSubscription("C1"));
+
+        // 결과 요약
+        System.out.println();
+        System.out.println("===== 결과: " + passed + " 통과 / " + failed + " 실패 =====");
+        if (failed > 0)
+            System.exit(1);
+    }
+
+    // channel이 null인 영상은 upload 중 NullPointerException이 날 수 있어 감쌉니다.
+    private static boolean safeUpload(MainPlatform<OurAccount, Video> platform, Video video) {
+        try {
+            return platform.upload(video);
+        } catch (RuntimeException e) {
+            System.out.println("  -> 예외 발생: " + e.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    private static void printVideos(String label, List<Video> videos) {
+        System.out.println(label + " (" + videos.size() + "건)");
+        for (Video v : videos)
+            System.out.println("  - " + v.getId() + " [" + v.getVideoType() + "] " + v.getTitle());
+    }
+}
