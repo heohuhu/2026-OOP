@@ -1,18 +1,27 @@
 package Boundary;
 
-import Controllers.AccountManager.OurAccountManager;
+import Controllers.Platform.CommonPlatform;
+import Controllers.Server.CommonServer;
+import Controllers.Server.MainServer;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-/** 실제 팀 Controller 연동 모드. */
+/** Server를 통해 Platform을 생성한 뒤 Boundary에 연결한다. */
 public final class Main {
     public static void main(String[] args) {
-        // 원본 MainServer에는 connect()가 아직 없다.
-        // 현재 제공되는 계정 관리자만 임시 주입하고, 이후 연결 API가 확정되면 교체한다.
-        UiController controller = new ControllerAdapter(new OurAccountManager<>());
-        System.out.println("[실제 Controller 연동 모드] 미구현 기능은 실행되지 않습니다.");
-        run(controller);
+        CommonServer server = new MainServer();
+        if (!server.connect() || !server.getConnectStatus()) {
+            System.out.println("서버 연결에 실패했습니다.");
+            return;
+        }
+        CommonPlatform<?, ?> platform = server.getConnectedPlatform();
+        if (platform == null) {
+            System.out.println("플랫폼을 가져올 수 없습니다.");
+            return;
+        }
+        run(new ControllerAdapter(platform));
     }
+
     public static void run(UiController controller) {
         try (Scanner input = new Scanner(System.in)) {
             Menu home = new Home(input, controller);

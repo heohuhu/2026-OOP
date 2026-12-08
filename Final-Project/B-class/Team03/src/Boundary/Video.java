@@ -25,7 +25,7 @@ public final class Video extends Menu {
         }
     }
     private void search() {
-        String keyword = read("검색어 (0: 취소): ").trim();
+        String keyword = read("검색어 또는 채널 ID (0: 취소): ").trim();
         if (keyword.equals("0")) return;
         if (keyword.isEmpty()) { System.out.println("검색어를 입력해주세요."); return; }
         Optional<List<SearchResult>> response = controller.search(keyword);
@@ -48,7 +48,7 @@ public final class Video extends Menu {
             if (index < 0 || index >= results.size()) { invalid(); continue; }
             SearchResult result = results.get(index);
             if (result.getKind() == SearchResult.Kind.VIDEO) showVideo(result);
-            else showChannel(result.getChannel());
+            else showChannel(result.getChannelId());
         }
     }
     private void showVideo(SearchResult result) {
@@ -56,9 +56,10 @@ public final class Video extends Menu {
             System.out.println("\n===== 영상 상세 =====");
             System.out.println("제목: " + result.getTitle());
             System.out.println("채널: " + result.getChannel());
-            System.out.println("1. 채널 이동\n0. 돌아가기");
+            System.out.println("1. 채널 이동\n2. 영상 재생\n0. 돌아가기");
             switch (choice()) {
-                case "1": showChannel(result.getChannel()); break;
+                case "1": showChannel(result.getChannelId()); break;
+                case "2": showStatus("영상 재생", controller.play(result.getId())); break;
                 case "0": return;
                 default: invalid();
             }
@@ -67,7 +68,12 @@ public final class Video extends Menu {
     private void showChannel(String channel) {
         while (true) {
             System.out.println("\n===== 채널 상세 =====");
-            System.out.println("채널명: " + channel);
+            String name = controller.channelName(channel);
+            if (name == null) { System.out.println("채널을 찾을 수 없습니다."); return; }
+            System.out.println("채널명: " + name + " (" + channel + ")");
+            System.out.println("구독자: " + controller.subscriberCount(channel));
+            if (controller.isLoggedIn())
+                System.out.println(controller.isSubscribed(channel) ? "구독 중" : "미구독");
             System.out.println("1. 채널 구독\n0. 돌아가기");
             switch (choice()) {
                 case "1": showStatus("채널 구독", controller.subscribe(channel)); break;
