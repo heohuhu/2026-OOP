@@ -4,13 +4,19 @@ package Entities.Account;
 public class OurAccount extends Account {
 
     // 비밀번호 해시값
-    private final String passwordHash;
+    private String passwordHash;
 
     // 생성자
     public OurAccount(String userId, String nickname,
                       String passwordHash) {
         super(userId, nickname);
         this.passwordHash = passwordHash;
+    }
+
+    // 비밀번호 해시값 변경
+    public void setPasswordHash(String passwordHash) {
+        if (passwordHash != null && !passwordHash.isBlank())
+            this.passwordHash = passwordHash;
     }
 
     // 비밀번호 해시값 반환

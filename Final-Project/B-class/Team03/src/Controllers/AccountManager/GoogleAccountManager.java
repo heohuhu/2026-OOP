@@ -1,28 +1,33 @@
+
 package Controllers.AccountManager;
 
-import Entities.Account.Account;
+import Controllers.DataManager.AccountDataManager;
 
-public class GoogleAccountManager<AccountType extends Account> extends CommonAccountManager<AccountType>{
+import Entities.Account.GoogleAccount;
 
+public class GoogleAccountManager
+        extends CommonAccountManager<GoogleAccount> {
+
+    public GoogleAccountManager(
+            AccountDataManager<GoogleAccount> accountDataManager) {
+
+        super(accountDataManager);
+    }
+
+    // 외부 플랫폼 계정
     @Override
     protected boolean isPlatformAccount() {
         return false;
     }
 
+    // Google 인증 연동 전까지 로그인 불가
     @Override
     public boolean logIn(String id, String password) {
+
+        printInformation(
+                "Google authentication is not implemented."
+        );
+
         return false;
     }
-
-    @Override
-    public boolean logOut() {
-        return false;
-    }
-
-    @Override
-    public boolean isLogIn() {
-        return false;
-    }
-
-
 }

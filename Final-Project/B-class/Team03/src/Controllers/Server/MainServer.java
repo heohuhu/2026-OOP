@@ -1,18 +1,58 @@
 package Controllers.Server;
 
-import Controllers.LogPrintable;
+import Controllers.AccountManager.CommonAccountManager;
+import Controllers.DataManager.AccountDataManager;
+import Controllers.DataManager.VideoDataManager;
+import Controllers.DataManager.ChannelDataManager;
+import Controllers.DataManager.SubscriptionDataManager;
+import Controllers.AccountManager.OurAccountManager;
+import Controllers.VideoManager.CommonVideoManager;
+import Controllers.VideoManager.MainVideoManager;
+import Controllers.ChannelManager.CommonChannelManager;
+import Controllers.ChannelManager.MainChannelManager;
 import Controllers.Platform.CommonPlatform;
 import Controllers.Platform.MainPlatform;
-import Entities.Account.Account;
 import Entities.Video.Video;
+import Entities.Account.OurAccount;
 
-public class MainServer extends CommonServer implements LogPrintable {
-    private MainPlatform<Account, Video> platform;
 
-    //매번 connect 를 수행할 때마다 초기화됩니다.
+public class MainServer extends CommonServer {
+    private MainPlatform<OurAccount, Video> platform;
+
     @Override
     public boolean connect() {
-        platform = new MainPlatform<Account, Video>();
+
+        AccountDataManager<OurAccount> accountDataManager =
+                new AccountDataManager<>();
+
+        VideoDataManager<Video> videoDataManager =
+                new VideoDataManager<>();
+
+        ChannelDataManager channelDataManager =
+                new ChannelDataManager();
+
+        SubscriptionDataManager subscriptionDataManager =
+                new SubscriptionDataManager();
+
+        CommonAccountManager<OurAccount> accountManager =
+                new OurAccountManager(accountDataManager);
+
+        CommonVideoManager<Video> videoManager =
+                new MainVideoManager<>(videoDataManager);
+
+        CommonChannelManager channelManager =
+                new MainChannelManager(
+                        channelDataManager,
+                        subscriptionDataManager,
+                        accountManager
+                );
+
+        platform = new MainPlatform<>(
+                accountManager,
+                videoManager,
+                channelManager
+        );
+
         return true;
     }
 
@@ -22,7 +62,7 @@ public class MainServer extends CommonServer implements LogPrintable {
     }
 
     @Override
-    public MainPlatform<Account, Video>  getConnectedPlatform() {
+    public CommonPlatform<?, ?> getConnectedPlatform() {
         return platform;
     }
 }

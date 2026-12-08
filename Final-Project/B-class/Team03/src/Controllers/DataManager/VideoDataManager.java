@@ -6,7 +6,7 @@ import Entities.Channel;
 
 import java.util.List;
 
-public abstract class VideoDataManager<T extends Video>
+public class VideoDataManager<T extends Video>
         extends CommonDataManager<T> {
 
     // 영상 ID로 조회

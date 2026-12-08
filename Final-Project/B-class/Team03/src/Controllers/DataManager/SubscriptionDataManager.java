@@ -7,7 +7,7 @@ import Entities.Account.Account;
 
 import java.util.List;
 
-public abstract class SubscriptionDataManager
+public class SubscriptionDataManager
         extends CommonDataManager<Subscription> {
 
     // 특정 사용자가 특정 채널을 구독하고 있는지 확인

@@ -1,9 +1,20 @@
+
 package Controllers.AccountManager;
 
-// 현재 플랫폼 내의 계정에 대한 상호작용 동작입니다.
-// 구글 계정 등, 외부 플랫폼 계정에는 수행할 수 없는 동작입니다.
+// 현재 플랫폼에서 생성한 자체 계정에 대해서만 수행할 수 있는 동작
 public interface AccountInteractable {
-    public boolean deleteAccount();
-    public void changePassword(String password);
-    public void changeID(String ID);
+
+    // 자체 계정 생성
+    boolean createAccount(
+            String id,
+            String nickname,
+            String password
+    );
+
+    // 현재 로그인한 계정 삭제
+    boolean deleteAccount();
+
+    // 현재 로그인한 계정의 비밀번호 변경
+    boolean changePassword(String password);
+
 }

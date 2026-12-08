@@ -6,7 +6,7 @@ import Entities.Account.Account;
 
 import java.util.List;
 
-public abstract class ChannelDataManager
+public class ChannelDataManager
         extends CommonDataManager<Channel> {
 
     // 채널 ID로 조회

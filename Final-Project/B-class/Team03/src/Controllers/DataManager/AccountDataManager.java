@@ -3,7 +3,7 @@ package Controllers.DataManager;
 
 import Entities.Account.Account;
 
-public abstract class AccountDataManager<T extends Account>
+public class AccountDataManager<T extends Account>
         extends CommonDataManager<T> {
 
     // ID를 이용한 계정 조회
