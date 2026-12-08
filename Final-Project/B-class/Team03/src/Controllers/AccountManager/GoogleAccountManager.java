@@ -16,7 +16,7 @@ public class GoogleAccountManager
 
     // 외부 플랫폼 계정
     @Override
-    protected boolean isPlatformAccount() {
+    public boolean isPlatformAccount() {
         return false;
     }
 

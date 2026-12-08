@@ -30,7 +30,7 @@ public class OurAccountManager
 
     // 자체 플랫폼 계정 여부
     @Override
-    protected boolean isPlatformAccount() {
+    public boolean isPlatformAccount() {
         return true;
     }
 

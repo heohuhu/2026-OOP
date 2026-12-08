@@ -2,6 +2,7 @@
 package Controllers.Platform;
 
 import Controllers.AccountManager.CommonAccountManager;
+import Controllers.AccountManager.OurAccountManager;
 import Controllers.ChannelManager.CommonChannelManager;
 import Controllers.VideoManager.CommonVideoManager;
 
@@ -50,6 +51,33 @@ public class MainPlatform<
     @Override
     public boolean isLogIn() {
         return accountManager.isLogIn();
+    }
+
+    @Override
+    public boolean createAccount(String id, String nickname, String password) {
+        if(!accountManager.isPlatformAccount())
+            return false;
+
+        if(accountManager instanceof OurAccountManager ourAccountManager){
+            return ourAccountManager.createAccount(id, nickname, password);
+        }else
+            return false;
+    }
+
+    @Override
+    public boolean deleteAccount(){
+        if(!accountManager.isPlatformAccount())
+            return false;
+
+        if(accountManager instanceof OurAccountManager ourAccountManager){
+            return ourAccountManager.deleteAccount();
+        }else
+            return false;
+    }
+
+    @Override
+    public boolean changePassword(String password) {
+        return false;
     }
 
     // -------------------------
